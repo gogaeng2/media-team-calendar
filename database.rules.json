@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "$room.length === 32",
+        "w": {
+          ".write": "$room.length === 32 && !newData.exists()",
+          "$i": {
+            ".write": "$room.length === 32 && !data.exists()",
+            ".validate": "$i.matches(/^[0-8]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 8 && newData.val() % 1 === 0"
+          }
+        }
+      }
+    }
+  }
+}
