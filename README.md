@@ -10,7 +10,7 @@
 
 ## 팀원용 페이지 만들기
 
-1. `leader.html`의 "편지 쓰기 > 팀원 각자 폰으로 보기"에서 코드를 만들어 `code.txt`로 저장한다.
+1. `leader.html`의 "편지 쓰기 > 다 쓴 뒤: 팀원용 코드 만들기"에서 코드를 만들어 `code.txt`로 저장한다.
 2. Firebase에서 Realtime Database를 만들고 규칙에 `database.rules.json`을 붙여 넣는다.
 3. `python3 build_guest.py code.txt <데이터베이스 주소> index.html`
 4. GitHub Pages로 `index.html`을 연다.
