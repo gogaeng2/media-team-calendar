@@ -83,6 +83,7 @@ textarea{min-height:170px;resize:vertical}
 
 #gate,#code{width:min(92vw,440px);padding:28px clamp(18px,5vw,36px);border-radius:8px}#gate h2,#code h2{font-size:28px}#gate p,#code p{margin-top:8px}
 #gate label,#code label,#lock label{display:block;margin-top:16px;font-weight:700}#gate .acts,#code .acts{justify-content:flex-start;margin-top:18px}
+#kkl{color:var(--brick);font-weight:700}
 .err{color:var(--brick);font-weight:700;min-height:1.6em}
 #mail,#box{width:min(94vw,720px);padding:28px clamp(18px,5vw,36px);border-radius:8px}
 #mail h2,#box h2{font-size:32px}#mail>p,#box p{margin-top:8px}
@@ -115,9 +116,12 @@ textarea{min-height:170px;resize:vertical}
 .bt .btn.main,.bt .btn.on{background:var(--glow);color:var(--ink)}
 .bt .acts{width:100%;margin:0}.bt .acts .btn{flex:1 1 30%;padding-inline:4px;white-space:nowrap;font-size:16px}
 #cam,#prt{position:relative;width:100%;overflow:hidden;border:10px solid #c9a25b;border-radius:10px;background:#1c1212;box-shadow:inset 0 0 0 3px #8d6c33}
-#cam{width:min(100%,calc((100dvh - 300px)*.8));aspect-ratio:4/5}
+#cam{width:min(100%,calc((100dvh - 356px)*.8));aspect-ratio:4/5}
 #vid{width:100%;height:100%;object-fit:cover;display:block}#vid.flip{transform:scaleX(-1)}
 #num{position:absolute;inset:0;display:grid;place-items:center;font:400 130px/1 Limelight,serif;color:#fff;text-shadow:0 4px 18px #000;pointer-events:none}
+#cam.bw #vid{filter:grayscale(1) contrast(1.25) brightness(1.06) sepia(.12)}#cam.sepia #vid{filter:grayscale(1) sepia(.6) contrast(1.12) brightness(1.04)}
+#cam.bw::after,#cam.sepia::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 52%,#0009);pointer-events:none}
+.fx{display:flex;gap:8px;width:100%}.bt .fx .btn{flex:1;padding-inline:4px;font-size:15px;min-height:44px}
 #fla{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#fla.go{animation:fla .5s}@keyframes fla{from{opacity:1}}
 .dots{display:flex;gap:10px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--glow)}.dots .on{background:var(--glow)}
 #prt img{display:block;width:100%}#prt.go img{animation:prt 2.4s cubic-bezier(.3,.6,.5,1)}@keyframes prt{from{transform:translateY(-101%)}}
@@ -194,15 +198,15 @@ dialog{max-height:94dvh}
 
 <dialog id="gate" aria-labelledby="gh"><h2 id="gh">팀장만 들어갈 수 있어요</h2><label for="gpin">팀장 비밀번호</label><input id="gpin" type="password" maxlength="20" autocomplete="off"><p class="err" id="gerr" aria-live="polite"></p><div class="acts"><button class="btn main" id="gok">들어가기</button><button class="btn" id="gno">닫기</button></div></dialog>
 
-<dialog id="code" aria-labelledby="ch"><h2 id="ch">미디어팀 송년의 밤</h2><p>팀장이 알려 준 시작 암호를 입력해 주세요.</p><label for="cpin">시작 암호</label><input id="cpin" maxlength="30" autocomplete="off"><p class="err" id="cerr" aria-live="polite"></p><div class="acts"><button class="btn main" id="cok">들어가기</button></div></dialog>
+<dialog id="code" aria-labelledby="ch"><h2 id="ch">미디어팀 송년의 밤</h2><p>팀장이 알려 준 시작 암호를 입력해 주세요.</p><label for="cpin">시작 암호</label><input id="cpin" maxlength="30" autocomplete="off"><p class="err" id="cerr" aria-live="polite"></p><div class="acts"><button class="btn main" id="cok">들어가기</button></div><p id="kko" hidden>카카오톡 안에서는 포토부스 카메라가 안 켜질 수 있어요. <a id="kkl">사파리나 크롬으로 열기</a></p></dialog>
 
 <dialog id="me" aria-labelledby="meh"><h2 id="meh">나는 누구인가요?</h2><p>이 이름으로 창문을 하나 열 수 있어요.</p><div class="names" id="men"></div><details><summary>팀장 메뉴</summary><label for="rp">팀장 비밀번호</label><input id="rp" type="password" maxlength="20" autocomplete="off"><p class="err" id="rerr" aria-live="polite"></p><button class="btn" id="rgo">모두의 창문 다시 닫기</button></details></dialog>
 
 <dialog id="ask" aria-labelledby="ah"><b id="al"></b><h2 id="ah">이 창문을 열까요?</h2><p>한 번 열면 바꿀 수 없어요.</p><div class="acts"><button class="btn main" id="ayes">열기</button><button class="btn" id="ano">다시 고르기</button></div></dialog>
 
 <dialog id="booth" aria-labelledby="bth"><svg viewBox="0 0 860 64" preserveAspectRatio="xMidYMin slice" id="lights" aria-hidden="true"></svg><div class="bt"><h2 id="bth">미디어팀 포토부스</h2>
-<div id="b1" style="display:contents"><div id="cam"><video id="vid" playsinline muted autoplay></video><span id="num" aria-live="assertive"></span><span id="fla"></span></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><p id="bmsg"></p><div class="acts"><button class="btn main" id="shoot">4컷 찍기</button><button class="btn" id="turn">카메라 전환</button><button class="btn" id="pickb">앨범 사진</button></div><input type="file" id="pics" accept="image/*" multiple hidden></div>
-<div id="b2" style="display:contents"><div id="prt"><img id="shot" alt="네 컷 사진과 문구 카드"></div><label for="cap">카드에 쓸 짧은 문구</label><input id="cap" maxlength="40" autocomplete="off"><div class="caps" id="caps"></div><div class="acts"><button class="btn main" id="keep">저장하기</button><button class="btn" id="tone">컬러로 보기</button><button class="btn" id="redo">다시 찍기</button></div><p id="kmsg" aria-live="polite">사진은 이 폰에만 있어요. 저장 버튼이 안 되면 사진을 길게 눌러 저장하세요.</p></div>
+<div id="b1" style="display:contents"><div id="cam"><video id="vid" playsinline muted autoplay></video><span id="num" aria-live="assertive"></span><span id="fla"></span></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><p id="bmsg"></p><div class="fx" role="group" aria-label="필터"></div><div class="acts"><button class="btn main" id="shoot">4컷 찍기</button><button class="btn" id="turn">카메라 전환</button><button class="btn" id="pickb">앨범 사진</button></div><input type="file" id="pics" accept="image/*" multiple hidden></div>
+<div id="b2" style="display:contents"><div id="prt"><img id="shot" alt="네 컷 사진과 문구 카드"></div><div class="fx" role="group" aria-label="필터"></div><label for="cap">카드에 쓸 짧은 문구</label><input id="cap" maxlength="40" autocomplete="off"><div class="caps" id="caps"></div><div class="acts"><button class="btn main" id="keep">저장하기</button><button class="btn" id="redo">다시 찍기</button></div><p id="kmsg" aria-live="polite">사진은 이 폰에만 있어요. 저장 버튼이 안 되면 사진을 길게 눌러 저장하세요.</p></div>
 </div><button class="btn" id="bx">닫기</button></dialog>
 
 <dialog id="end" aria-label="엔딩 크레딧"><svg class="stars" id="stars2" aria-hidden="true"></svg><div class="reel" id="reel" tabindex="0"><div id="all"><p class="top">MEDIA TEAM</p><h2>2026 마르투스 청년부</h2><div class="cr" id="cr"></div><p id="msg"></p><div class="fin"><b>The End</b><h2>2027년에 다음 편이 이어집니다</h2><button class="btn" id="toBooth" hidden>포토부스 찍기</button><button class="btn" id="toBox">나에게 온 편지 보기</button></div></div><div id="one"><p class="star" id="star"></p><h2>2026 마르투스 청년부 미디어팀</h2><p class="role" id="role"></p><p class="txt" id="txt"></p><div class="fin"><b>The End</b></div></div></div><button class="btn" id="bye">닫기</button></dialog>
@@ -389,14 +393,20 @@ if(GUEST)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&
 // 포토부스: 사진은 이 기기 안에서만 처리하고 어디에도 보내지 않는다
 $('lights').innerHTML='<path d="M0 8Q215 52 430 10T860 8" fill="none" stroke="#3f6b52" stroke-width="3"/>'+Array.from({length:12},(_,i)=>{const x=35+i*72,y=[20,30,34,30,20,13][i%6];return`<circle cx="${x}" cy="${y+12}" r="18" fill="${['#ffd873','#f2a0a0','#e9f0dd','#f0a24c'][i%4]}" opacity=".22"/><ellipse cx="${x}" cy="${y+12}" rx="7" ry="11" fill="${['#ffd873','#ee8585','#e9f0dd','#f0a24c'][i%4]}"/>`}).join('');
 const CAPS=['2026 컷! 2027 큐!','올해도 우리, 잘 찍었다','화면 뒤의 주인공들','내년에도 같은 프레임 안에서','NG도 추억이야'];
-let cam=null,face='user',cells=[],mono=true,run=0;
+let cam=null,face='user',cells=[],fx='bw',run=0;
+const FX=[['bw','빈티지 흑백'],['sepia','갈색 필름'],['color','컬러']];
+// 옛날 부스 느낌: 대비를 올린 흑백에 색조, 필름 입자, 어두운 가장자리
+const film=p=>{if(fx==='color')return p;const q=document.createElement('canvas');q.width=CW;q.height=CH;const y=q.getContext('2d');y.drawImage(p,0,0);const d=y.getImageData(0,0,CW,CH),a=d.data,sp=fx==='sepia';
+ for(let j=0,n=0;j<a.length;j+=4,n++){const u=(n%CW)/CW*2-1,w=(n/CW|0)/CH*2-1,e=Math.max(0,u*u+w*w-.55);let v=a[j]*.32+a[j+1]*.58+a[j+2]*.1;v=(v-122)*(sp?1.12:1.3)+134;v=v*(1-e*.42)+(Math.random()+Math.random()-1)*22;v=Math.max(10,Math.min(248,v));
+  if(sp){a[j]=v*.93+20;a[j+1]=v*.84+10;a[j+2]=v*.67+4}else{a[j]=v;a[j+1]=v*.975;a[j+2]=v*.925}}y.putImageData(d,0,0);return q};
+const fxs=()=>{$('cam').className=fx;document.querySelectorAll('.fx').forEach(g=>g.replaceChildren(...FX.map(([k,t])=>{const b=document.createElement('button');b.className='btn'+(k===fx?' on':'');b.setAttribute('aria-pressed',k===fx);b.textContent=t;b.onclick=()=>{fx=k;fxs();if(cells.length===4)compose()};return b})))};
 const nap=t=>new Promise(f=>setTimeout(f,t)),CW=480,CH=600;
 const page=n=>{$('b1').style.display=n===1?'contents':'none';$('b2').style.display=n===2?'contents':'none'};
 const off=()=>{cam?.getTracks().forEach(t=>t.stop());cam=null;$('vid').srcObject=null};
 const on=async()=>{off();const id=++run;$('shoot').disabled=true;$('bmsg').textContent='카메라를 켜고 있어요';
  try{const c=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:960}},audio:false});if(id!==run||!$('booth').open)return c.getTracks().forEach(t=>t.stop());
   cam=c;const v=$('vid');v.srcObject=c;v.classList.toggle('flip',face==='user');await v.play();$('shoot').disabled=false;$('bmsg').textContent='3초마다 한 장씩, 네 장을 찍어요'}
- catch{if(id===run)$('bmsg').textContent='카메라를 켤 수 없어요. 카메라 권한을 허용하거나 앨범에서 사진을 골라 주세요. 카카오톡 안에서 열었다면 사파리나 크롬으로 열어 보세요.'}};
+ catch{if(id===run)$('bmsg').textContent='카메라를 켤 수 없어요. 카메라 권한을 허용하거나 앨범에서 사진을 골라 주세요. 카카오톡 안이라면 오른쪽 아래나 위 메뉴에서 다른 브라우저로 열어 보세요.'}};
 const grab=(src,w,h,flip)=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d'),k=Math.max(CW/w,CH/h);if(flip){x.translate(CW,0);x.scale(-1,1)}x.drawImage(src,(CW-w*k)/2,(CH-h*k)/2,w*k,h*k);return c};
 const dots=()=>[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<cells.length));
 $('shoot').onclick=async()=>{const id=++run,v=$('vid'),bs=['shoot','turn','pickb'];cells=[];dots();for(const b of bs)$(b).disabled=true;
@@ -417,7 +427,7 @@ const compose=async()=>{const id=++job,t=$('cap').value.trim()||CAPS[0],who=core
  if(id!==job)return;const c=document.createElement('canvas');c.width=1600;c.height=1200;const x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,1200);g.addColorStop(0,'#7a2020');g.addColorStop(1,'#4d1117');x.fillStyle=g;x.fillRect(0,0,1600,1200);
  x.fillStyle='#e2b866';for(const[a,b,k]of[[70,150,34],[840,90,26],[1500,170,42],[60,1040,40],[930,1100,34],[1530,1040,28],[1240,90,18]]){x.save();x.translate(a,b);x.scale(k,k);x.beginPath();x.moveTo(0,-1);x.quadraticCurveTo(.08,-.08,.7,0);x.quadraticCurveTo(.08,.08,0,1);x.quadraticCurveTo(-.08,.08,-.7,0);x.quadraticCurveTo(-.08,-.08,0,-1);x.fill();x.restore()}
  const paper=(cx,cy,w,h,a,fn)=>{x.save();x.translate(cx,cy);x.rotate(a);x.translate(-w/2,-h/2);x.shadowColor='#0008';x.shadowBlur=36;x.shadowOffsetY=14;x.fillStyle='#fdf4e3';x.fillRect(0,0,w,h);x.shadowColor='transparent';fn(w,h);x.restore()};
- paper(470,600,790,1070,-.035,(w,h)=>{frame(x,w,h);const m=44,gap=12,cw=(w-2*m-gap)/2,ch=(h-m-126-gap)/2;cells.forEach((p,i)=>{let q=p;if(mono){q=document.createElement('canvas');q.width=CW;q.height=CH;const y=q.getContext('2d');y.drawImage(p,0,0);const d=y.getImageData(0,0,CW,CH),a=d.data;for(let j=0;j<a.length;j+=4){let v=a[j]*.3+a[j+1]*.59+a[j+2]*.11;v=Math.max(0,Math.min(255,(v-128)*1.12+134));a[j]=v*.97+8;a[j+1]=v*.94+5;a[j+2]=v*.86+4}y.putImageData(d,0,0)}
+ paper(470,600,790,1070,-.035,(w,h)=>{frame(x,w,h);const m=44,gap=12,cw=(w-2*m-gap)/2,ch=(h-m-126-gap)/2;cells.forEach((p,i)=>{const q=film(p);
    const k=Math.max(cw/CW,ch/CH),sw=cw/k,sh=ch/k;x.drawImage(q,(CW-sw)/2,(CH-sh)/2,sw,sh,m+(i%2)*(cw+gap),m+(i>>1)*(ch+gap),cw,ch)});
   x.fillStyle='#a3322b';x.textAlign='center';x.font='400 46px Limelight, serif';x.fillText('MEDIA TEAM 2026',w/2,h-62)});
  paper(1235,610,590,700,.045,(w,h)=>{x.strokeStyle='#a3322b';x.lineWidth=3;x.strokeRect(20,20,w-40,h-40);
@@ -427,11 +437,10 @@ const compose=async()=>{const id=++job,t=$('cap').value.trim()||CAPS[0],who=core
   x.fillStyle='#331516';l.forEach((v,i)=>x.fillText(v,w/2,365+(i-(l.length-1)/2)*z*1.05));
   bow(x,w/2,h-150,2.2);if(who){x.font='400 50px "Nanum Pen Script", sans-serif';x.fillText('from. '+who,w/2,h-58)}});
  $('shot').src=c.toDataURL('image/jpeg',.92)};
-const done=async()=>{off();$('prt').classList.remove('go');if(!$('cap').value)$('cap').value=CAPS[0];await compose();page(2);$('booth').scrollTop=0;$('prt').classList.add('go');$('tone').textContent=mono?'컬러로 보기':'흑백으로 보기'};
-const booth=()=>{cells=[];dots();page(1);$('booth').showModal();on()};
+const done=async()=>{off();$('prt').classList.remove('go');if(!$('cap').value)$('cap').value=CAPS[0];await compose();page(2);$('booth').scrollTop=0;$('prt').classList.add('go')};
+const booth=()=>{cells=[];fxs();dots();page(1);$('booth').showModal();on()};
 let tt;$('cap').oninput=()=>{clearTimeout(tt);tt=setTimeout(compose,350)};
 $('caps').replaceChildren(...CAPS.map(t=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=()=>{$('cap').value=t;compose()};return b}));
-$('tone').onclick=()=>{mono=!mono;$('tone').textContent=mono?'컬러로 보기':'흑백으로 보기';compose()};
 $('redo').onclick=()=>{cells=[];dots();page(1);on()};
 $('keep').onclick=async()=>{clearTimeout(tt);const u=$('shot').src,bin=un(u.split(',')[1]),f=new File([bin],'mediateam-2026.jpg',{type:'image/jpeg'});
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
@@ -445,6 +454,7 @@ const enter=async pw=>{core=await dec(GUEST.core,pw);s.gifts=core.gifts;s.letter
 if(GUEST){for(const i of['edit','write','who'])$(i).hidden=true;$('intro').innerHTML='2026 마르투스 청년부 미디어팀 송년의 밤.<br>차례가 오면 원하는 창문을 하나 열어 주세요.';for(const i of['wl','names','undo'])$(i).hidden=true;$('mine').hidden=$('toBooth').hidden=false;$('mine').onclick=whoami;document.body.classList.add('guest');
  $('cok').onclick=async()=>{const b=$('cok');if(b.disabled)return;b.disabled=true;$('cerr').textContent='';try{await enter($('cpin').value);s.pass=$('cpin').value;save();$('code').close();begin()}catch{$('cerr').textContent=crypto.subtle?'암호가 달라요. 다시 입력해 주세요.':'이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.'}b.disabled=false};
  $('cpin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('cok').click()}};
+ if(/KAKAOTALK/i.test(navigator.userAgent)){const u='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);$('kkl').href=u;$('kko').hidden=false;if(!s.pass)addEventListener('load',()=>setTimeout(()=>{location.href=u},400))}
  if(s.pass)enter(s.pass).then(begin,gateIn);else gateIn()}
 draw();
 }</script></body></html>
