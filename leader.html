@@ -456,6 +456,8 @@ if(GUEST){for(const i of['edit','write','who'])$(i).hidden=true;$('intro').inner
  $('cok').onclick=async()=>{const b=$('cok');if(b.disabled)return;b.disabled=true;$('cerr').textContent='';try{await enter($('cpin').value);s.pass=$('cpin').value;save();$('code').close();begin()}catch{$('cerr').textContent=crypto.subtle?'암호가 달라요. 다시 입력해 주세요.':'이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.'}b.disabled=false};
  $('cpin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('cok').click()}};
  if(/KAKAOTALK/i.test(navigator.userAgent)){const u='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);$('kkl').href=u;$('kko').hidden=false;if(!s.pass)addEventListener('load',()=>setTimeout(()=>{location.href=u},400))}
- if(s.pass)enter(s.pass).then(begin,gateIn);else gateIn()}
+ const go=()=>s.pass?enter(s.pass).then(begin,gateIn):gateIn();
+ // #booth 로 열면 포토부스만 바로 써 볼 수 있다
+ if(location.hash==='#booth'){booth();$('booth').addEventListener('close',go,{once:true})}else go()}
 draw();
 }</script></body></html>
