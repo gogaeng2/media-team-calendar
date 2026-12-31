@@ -149,7 +149,6 @@ textarea{min-height:170px;resize:vertical}
 .cr{margin-top:28vh}
 .cr div{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:9px 0;font-size:20px}
 .cr span:first-child{text-align:right;font-family:Limelight,serif;color:var(--glow)}.cr span:last-child{text-align:left}
-#msg{white-space:pre-wrap;margin-top:24vh;font-size:clamp(19px,2.8vw,23px);line-height:1.95}
 .fin{margin-top:26vh;padding-bottom:36vh}.fin b{font:400 clamp(40px,9vw,76px)/1.1 Limelight,serif;color:var(--glow)}
 #end .btn{position:absolute;right:18px;bottom:18px;background:#1b1b50;border-color:var(--snow);color:var(--snow)}
 #end .btn:hover{background:#352a72}
@@ -201,7 +200,7 @@ dialog{max-height:94dvh}
 
 <dialog id="card" aria-labelledby="gift"><div class="tick"><div class="stub" id="stub"></div><div class="info"><p>창문 속 선물</p><h2 id="gift"></h2><p id="task"></p><label for="who" id="wl">창문을 연 사람</label><input id="who" maxlength="20" autocomplete="off" placeholder="이름은 엔딩 크레딧에 올라가요"><div class="names" id="names"></div><div class="acts"><button class="btn main" id="ok">선물 받기</button><button class="btn" id="undo">창문 다시 닫기</button></div></div></div></dialog>
 
-<dialog id="set" aria-labelledby="sh"><h2 id="sh">선물 준비하기</h2><p>선물을 확인하고 섞으면 준비한 사람도 어디에 뭐가 있는지 몰라요. 내용은 이 기기의 이 브라우저에만 저장돼요.</p><div id="gs"></div><div class="acts"><button class="btn main" id="mix">안 열린 창문 섞고 닫기</button></div><label for="letter">단체 엔딩에 나올 편지</label><textarea id="letter"></textarea><div class="acts"><button class="btn main" id="done">저장하고 닫기</button><button class="btn" id="reset">창문 전부 다시 닫기</button></div></dialog>
+<dialog id="set" aria-labelledby="sh"><h2 id="sh">선물 준비하기</h2><p>선물을 확인하고 섞으면 준비한 사람도 어디에 뭐가 있는지 몰라요. 내용은 이 기기의 이 브라우저에만 저장돼요.</p><div id="gs"></div><div class="acts"><button class="btn main" id="mix">안 열린 창문 섞고 닫기</button></div><div class="acts"><button class="btn main" id="done">저장하고 닫기</button><button class="btn" id="reset">창문 전부 다시 닫기</button></div></dialog>
 
 <dialog id="mail" aria-labelledby="mh"><h2 id="mh">팀원에게 편지 쓰기</h2><p>이름 9칸을 모두 채워 주세요(팀장 포함). 이름과 편지를 적으면 편지함에 그 사람의 봉투가 생기고, 봉투마다 개인 엔딩 크레딧이 나와요. 쓰는 대로 이 브라우저에 저장돼요.</p><details id="bk"><summary>한 번에 붙여 넣기, 백업하기</summary><label for="paste">여기에 붙여 넣기</label><textarea id="paste"></textarea><div class="acts"><button class="btn" id="load">불러오기 (지금 내용은 바뀌어요)</button></div><p>선물과 편지를 모두 복사해 나에게 보낸 뒤, 다른 기기의 아래 칸에 붙여 넣으면 그대로 옮겨져요. 편지 내용이 다 들어 있으니 팀원에게 보내지 않게 조심하세요.</p><div class="acts"><button class="btn" id="copy">전체 복사</button></div><p id="note" aria-live="polite"></p></details><details id="mk"><summary>다 쓴 뒤: 팀원용 코드 만들기</summary><p>선물, 편지, 이름을 암호로 잠근 코드를 만들어요. 이 코드를 Claude 대화창에 붙여 넣으면 팀원용 페이지가 만들어져요. 선물 위치는 이때 새로 섞여서 아무도 몰라요.</p><label for="start">시작 암호</label><input id="start" maxlength="30" autocomplete="off" placeholder="당일에 다 같이 입력할 암호"><p>행사 때 알려 줄 암호예요. 그 전에는 링크가 있어도 선물을 볼 수 없어요.</p><div class="acts"><button class="btn main" id="make">팀원용 코드 만들기</button></div><p class="err" id="mkn" aria-live="polite"></p><textarea id="out" readonly aria-label="팀원용 코드" hidden></textarea></details><p id="cnt"></p><label for="admin">팀장 비밀번호</label><input id="admin" maxlength="20" autocomplete="off" placeholder="비워 두면 잠그지 않아요"><p>정해 두면 ‘선물 준비하기’와 ‘편지 쓰기’를 열 때마다 물어봐요. 잊어버리면 이 화면을 열 수 없으니 꼭 따로 적어 두세요.</p><div id="ms"></div><div class="acts"><button class="btn main" id="mdone">저장하고 닫기</button></div></dialog>
 
@@ -220,7 +219,7 @@ dialog{max-height:94dvh}
 <div id="b2" style="display:contents"><div id="prt"><img id="shot" alt="네 컷 사진과 문구 카드"></div><div class="caps" id="frs" role="group" aria-label="프레임"></div><div class="fx" role="group" aria-label="필터"></div><label for="cap">카드에 쓸 짧은 문구</label><input id="cap" maxlength="40" autocomplete="off"><div class="caps" id="caps"></div><div class="acts"><button class="btn main" id="keep">카드랑 저장</button><button class="btn main" id="solo">사진만 저장</button><button class="btn" id="redo">다시 찍기</button></div><p id="kmsg" aria-live="polite">사진은 이 폰에만 있어요. 저장 버튼이 안 되면 사진을 길게 눌러 저장하세요.</p></div>
 </div><button class="btn" id="bx">닫기</button></dialog>
 
-<dialog id="end" aria-label="엔딩 크레딧"><svg class="stars" id="stars2" aria-hidden="true"></svg><div class="reel" id="reel" tabindex="0"><div id="all"><p class="top">MEDIA TEAM</p><h2>2026 마르투스 청년부</h2><div class="cr" id="cr"></div><p id="msg"></p><div class="fin"><b>The End</b><h2>2027년에 다음 편이 이어집니다</h2><button class="btn" id="toBooth" hidden>포토부스 찍기</button><button class="btn" id="toBox">나에게 온 편지 보기</button></div></div><div id="one"><article class="paper"><div class="in"><div class="to"><h2 class="star" id="star"></h2><svg viewBox="0 0 64 78" aria-hidden="true"><rect x="2" y="2" width="60" height="74" fill="#1f5a4c" stroke="#fffaf0" stroke-width="4" stroke-dasharray="5 4"/><rect x="11" y="12" width="42" height="54" fill="#ffd873"/><text x="32" y="52" text-anchor="middle" font-family="Limelight,serif" font-size="38" fill="#a3322b">M</text></svg></div><p class="txt" id="txt"></p><div class="sig"><span>2026 마르투스 청년부 미디어팀<br><span id="role"></span></span><svg viewBox="-17 -12 34 28" aria-hidden="true"><path fill="#a3322b" d="M0 0C-6-10-15-9-14 0C-15 8-6 6 0 0C6-10 15-9 14 0C15 8 6 6 0 0M-1 1L-8 14L-3 12L1 2M1 1L8 14L3 12L-1 2"/></svg></div></div></article></div></div><button class="btn" id="bye">닫기</button></dialog>
+<dialog id="end" aria-label="엔딩 크레딧"><svg class="stars" id="stars2" aria-hidden="true"></svg><div class="reel" id="reel" tabindex="0"><div id="all"><p class="top">MEDIA TEAM</p><h2>2026 마르투스 청년부</h2><div class="cr" id="cr"></div><div class="fin"><b>The End</b><h2>2027년에 다음 편이 이어집니다</h2><button class="btn" id="toBooth" hidden>포토부스 찍기</button><button class="btn" id="toBox">나에게 온 편지 보기</button></div></div><div id="one"><article class="paper"><div class="in"><div class="to"><h2 class="star" id="star"></h2><svg viewBox="0 0 64 78" aria-hidden="true"><rect x="2" y="2" width="60" height="74" fill="#1f5a4c" stroke="#fffaf0" stroke-width="4" stroke-dasharray="5 4"/><rect x="11" y="12" width="42" height="54" fill="#ffd873"/><text x="32" y="52" text-anchor="middle" font-family="Limelight,serif" font-size="38" fill="#a3322b">M</text></svg></div><p class="txt" id="txt"></p><div class="sig"><span>2026 마르투스 청년부 미디어팀<br><span id="role"></span></span><svg viewBox="-17 -12 34 28" aria-hidden="true"><path fill="#a3322b" d="M0 0C-6-10-15-9-14 0C-15 8-6 6 0 0C6-10 15-9 14 0C15 8 6 6 0 0M-1 1L-8 14L-3 12L1 2M1 1L8 14L3 12L-1 2"/></svg></div></div></article></div></div><button class="btn" id="bye">닫기</button></dialog>
 
 <script>{
 const $=i=>document.getElementById(i),GUEST=null,K='mediateam-2026'+(GUEST?'-'+GUEST.core.s.slice(0,8):'');
@@ -244,21 +243,7 @@ const L=[
 ['A','Award','즉석 시상식! 팀원 한 명에게 세상에 없던 상을 만들어 주세요.',ln('M28 26H14q0 24 20 26M72 26h14q0 24-20 26',O,6)+p('M26 14h48q0 46-24 48Q26 60 26 14z',O)+p('M50 14h24q0 46-24 48z','#bd6726')+p('M45 60h10v16H45zM30 76h40v12H30z',D)],
 ['M','Midnight','2027년에 바라는 것을 하나 나누고, 다 같이 “아멘!”으로 받아 주세요.',c(28,20,11,O)+c(72,20,11,O)+ln('M28 82l-8 10M72 82l8 10',D,6)+c(50,54,36,R)+c(50,54,28,S)+ln('M50 54V34M50 54l-5-17',D,5)+c(50,54,4,D)]];
 const base={open:[],who:{},mute:false,admin:"",members:Array.from({length:9},()=>({name:"",letter:""})),
-gifts:Array.from({length:9},(_,i)=>`${i+1}번 · 선물을 적어 주세요`),
-letter:`우리 미디어팀에게
-
-예배와 행사가 끝난 자리에
-늘 여러분이 남긴 기록이 있었습니다.
-
-화면 뒤에 있어서 잘 보이지 않았던 수고를
-저는 다 기억하고 있어요.
-
-마르투스는 ‘증인’이라는 뜻이래요.
-올 한 해 우리가 본 것을 함께 담아 줘서 고맙습니다.
-
-2026년, 여러분과 한 팀이어서 참 좋았습니다.
-
-팀장 드림`};
+gifts:Array.from({length:9},(_,i)=>`${i+1}번 · 선물을 적어 주세요`)};
 let s;try{s={...base,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{s={...base}}
 s=JSON.parse(JSON.stringify(s));
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(GUEST?{mute:s.mute,pass:s.pass,me:s.me}:s))}catch{}};
@@ -299,7 +284,7 @@ $('ok').onclick=()=>$('card').close();
 $('undo').onclick=()=>{s.open=s.open.filter(x=>x!==cur);delete s.who[cur];save();draw();$('card').close()};
 $('snd').onclick=()=>{s.mute=!s.mute;save();draw();s.mute?hush():play(V[0],.42)};
 
-const fill=()=>{$('gs').innerHTML=L.map((l,i)=>`<div class="g"><b>${l[0]}</b><input id="g${i}" aria-label="${l[1]} 창문 선물" maxlength="60"></div>`).join('');L.forEach((_,i)=>$('g'+i).value=s.gifts[i]);$('letter').value=s.letter};
+const fill=()=>{$('gs').innerHTML=L.map((l,i)=>`<div class="g"><b>${l[0]}</b><input id="g${i}" aria-label="${l[1]} 창문 선물" maxlength="60"></div>`).join('');L.forEach((_,i)=>$('g'+i).value=s.gifts[i])};
 let next;
 const guard=f=>()=>{if(!s.admin.trim())return f();next=f;$('gpin').value='';$('gerr').textContent='';$('gate').showModal();$('gpin').focus()};
 $('gok').onclick=()=>{if($('gpin').value.trim()!==s.admin.trim()){$('gerr').textContent='비밀번호가 달라요.';$('gpin').select();return}$('gate').close();next()};
@@ -307,7 +292,6 @@ $('gno').onclick=()=>$('gate').close();
 $('gpin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('gok').click()}};
 $('edit').onclick=guard(()=>{fill();$('reset').textContent='창문 전부 다시 닫기';$('set').showModal()});
 $('gs').oninput=e=>{s.gifts[+e.target.id.slice(1)]=e.target.value;save()};
-$('letter').oninput=e=>{s.letter=e.target.value;save()};
 $('mix').onclick=()=>{const f=L.map((_,i)=>i).filter(i=>!s.open.includes(i));for(let a=f.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[s.gifts[f[a]],s.gifts[f[b]]]=[s.gifts[f[b]],s.gifts[f[a]]]}save();$('set').close();$('say').textContent='선물을 섞었어요. 이제 아무도 몰라요'};
 $('done').onclick=()=>$('set').close();
 $('reset').onclick=e=>{if(!e.target.dataset.y){e.target.dataset.y=1;e.target.textContent='정말 닫을까요? 한 번 더 누르기';setTimeout(()=>{delete e.target.dataset.y;e.target.textContent='창문 전부 다시 닫기'},4000);return}s.open=[];s.who={};save();draw();$('set').close()};
@@ -319,7 +303,7 @@ const roll=(one,v)=>{$('all').hidden=one;$('one').hidden=!one;again=one;$('end')
 const cast=()=>{if(!GUEST)return L.map((l,i)=>[l[1],(s.who[i]||'').trim()||'미디어팀']);
  const m=L.map((l,i)=>[l[1],(s.who[i]||'').trim()]).filter(x=>x[1]),u=m.map(x=>x[1]);return[...m,...core.names.filter(n=>!u.includes(n)).map(n=>['Media Team',n])]};
 const credits=()=>{$('cr').replaceChildren(...cast().map(row=>{const d=document.createElement('div');row.forEach(t=>{const x=document.createElement('span');x.textContent=t;d.append(x)});return d}));
- $('msg').textContent=s.letter;roll(false,.045)};
+ roll(false,.045)};
 
 // 개인 편지
 const ready=()=>s.members.filter(m=>m.name.trim()&&m.letter.trim());
@@ -346,10 +330,10 @@ $('admin').oninput=e=>{s.admin=e.target.value;save()};
 $('ms').oninput=e=>{const i=+e.target.id.slice(1);s.members[i][{n:'name',t:'letter',p:'pin'}[e.target.id[0]]]=e.target.value;save();sum(i)};
 $('ms').onclick=e=>{const i=e.target.dataset?.see;if(i===undefined)return;const m=s.members[i];if(!m.letter.trim()){$('t'+i).focus();return}card(m.name.trim()||`팀원 ${+i+1}`,m.letter);again=false};
 $('mdone').onclick=()=>$('mail').close();
-$('copy').onclick=async()=>{const t=JSON.stringify({gifts:s.gifts,letter:s.letter,admin:s.admin,members:s.members});try{await navigator.clipboard.writeText(t);$('note').textContent='복사했어요.'}catch{$('paste').value=t;$('paste').select();$('note').textContent='자동 복사가 막혀 있어요. 위 칸의 내용을 직접 복사해 주세요.'}};
+$('copy').onclick=async()=>{const t=JSON.stringify({gifts:s.gifts,admin:s.admin,members:s.members});try{await navigator.clipboard.writeText(t);$('note').textContent='복사했어요.'}catch{$('paste').value=t;$('paste').select();$('note').textContent='자동 복사가 막혀 있어요. 위 칸의 내용을 직접 복사해 주세요.'}};
 $('load').onclick=()=>{try{const d=JSON.parse($('paste').value),str=x=>typeof x==='string';
- if(!(d.gifts?.length===9&&d.gifts.every(str)&&str(d.letter)&&d.members?.length===9&&d.members.every(m=>str(m?.name)&&str(m?.letter))))throw 0;
- s.gifts=d.gifts;s.letter=d.letter;s.members=d.members.map(({name,letter,pin})=>({name,letter,pin:str(pin)?pin:''}));if(str(d.admin))s.admin=d.admin;save();mail();$('paste').value='';$('note').textContent='불러왔어요.'}catch{$('note').textContent='내용을 읽지 못했어요. 전체 복사한 내용을 처음부터 끝까지 붙여 넣어 주세요.'}};
+ if(!(d.gifts?.length===9&&d.gifts.every(str)&&d.members?.length===9&&d.members.every(m=>str(m?.name)&&str(m?.letter))))throw 0;
+ s.gifts=d.gifts;s.members=d.members.map(({name,letter,pin})=>({name,letter,pin:str(pin)?pin:''}));if(str(d.admin))s.admin=d.admin;save();mail();$('paste').value='';$('note').textContent='불러왔어요.'}catch{$('note').textContent='내용을 읽지 못했어요. 전체 복사한 내용을 처음부터 끝까지 붙여 넣어 주세요.'}};
 const stop=()=>cancelAnimationFrame(raf);
 for(const e of['wheel','touchstart','pointerdown','keydown'])$('reel').addEventListener(e,stop,{passive:true});
 $('bye').onclick=()=>$('end').close();$('end').onclose=()=>{stop();hush();if(again){again=false;box(null)}};
@@ -365,7 +349,7 @@ $('make').onclick=async()=>{const say=t=>$('mkn').textContent=t,named=s.members.
  $('make').disabled=true;say('만드는 중이에요.');save();
  try{const g=[...s.gifts],q=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};for(let a=8;a>0;a--){const b=q(a+1);[g[a],g[b]]=[g[b],g[a]]}
   const mail=[];for(const m of named)mail.push(m.letter.trim()?await enc(m.letter,m.pin):null);
-  const c='MT1.'+btoa(JSON.stringify({core:await enc({gifts:g,letter:s.letter,names:nm,room:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('')},$('start').value),lead:await enc(1,s.admin),mail}));
+  const c='MT1.'+btoa(JSON.stringify({core:await enc({gifts:g,names:nm,room:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('')},$('start').value),lead:await enc(1,s.admin),mail}));
   $('out').value=c;$('out').hidden=false;const no=named.length-ready().length,t=`이름 ${named.length}명, 편지 ${ready().length}통을 담았어요.${no?` 편지가 없는 사람이 ${no}명 있어요.`:''} `;
   try{await navigator.clipboard.writeText(c);say(t+'코드를 복사했으니 Claude 대화창에 붙여 넣어 주세요.')}catch{$('out').select();say(t+'아래 코드를 모두 복사해서 Claude 대화창에 붙여 넣어 주세요.')}
  }catch{say('이 브라우저에서는 코드를 만들지 못했어요. 다른 브라우저로 열어 주세요.')}$('make').disabled=false};
@@ -474,7 +458,7 @@ $('bopen').onclick=booth;$('toBooth').onclick=()=>{$('end').close();booth()};
 
 // 팀원용 화면
 const gateIn=()=>{if(!$('code').open){$('code').showModal();$('cpin').focus()}};
-const enter=async pw=>{core=await dec(GUEST.core,pw);s.gifts=core.gifts;s.letter=core.letter;s.members=core.names.map((name,i)=>({name,enc:GUEST.mail[i],letter:GUEST.mail[i]?'-':'',pin:GUEST.mail[i]?'-':''}))};
+const enter=async pw=>{core=await dec(GUEST.core,pw);s.gifts=core.gifts;s.members=core.names.map((name,i)=>({name,enc:GUEST.mail[i],letter:GUEST.mail[i]?'-':'',pin:GUEST.mail[i]?'-':''}))};
 if(GUEST){for(const i of['edit','write','who'])$(i).hidden=true;$('intro').innerHTML='2026 마르투스 청년부 미디어팀 송별의 밤.<br>차례가 오면 원하는 창문을 하나 열어 주세요.';for(const i of['wl','names','undo'])$(i).hidden=true;$('mine').hidden=$('toBooth').hidden=false;$('mine').onclick=whoami;document.body.classList.add('guest');
  $('cok').onclick=async()=>{const b=$('cok');if(b.disabled)return;b.disabled=true;$('cerr').textContent='';try{await enter($('cpin').value);s.pass=$('cpin').value;save();$('code').close();begin()}catch{$('cerr').textContent=crypto.subtle?'암호가 달라요. 다시 입력해 주세요.':'이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.'}b.disabled=false};
  $('cpin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('cok').click()}};

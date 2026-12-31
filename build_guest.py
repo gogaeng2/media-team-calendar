@@ -13,7 +13,7 @@ def sub(p,r,n=1):
     global s
     s,k=re.subn(p,lambda m:r,s,flags=re.S);assert k==n,(p,k)
 sub(r'GUEST=null','GUEST='+json.dumps(g))
-sub(r"gifts:Array\.from.*?,\nletter:`.*?`\}","gifts:Array(9).fill(''),letter:''}")
+sub(r"gifts:Array\.from\([^\n]*\)\}","gifts:Array(9).fill('')}")
 sub(r'<title>.*?</title>','<title>미디어팀 송별의 밤</title>')
 sub(r'<meta name="claude:search" content=".*?">','<meta name="claude:search" content="A year-end party advent calendar for a media team, opened by each guest on their own phone. A start code unlocks nine shuttered windows spelling MEDIA TEAM on a snowy brick house at night; the front door then plays film-style ending credits, and each guest opens a personal letter with their own password. Also: 어드벤트 캘린더, 송년회 이벤트.">')
 assert '선물을 적어' not in s and '팀장 드림' not in s
