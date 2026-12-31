@@ -198,7 +198,7 @@ dialog{max-height:94dvh}
  <footer><p id="say" aria-live="polite"></p><div class="acts"><button class="btn" id="snd">오르골 켜짐</button><button class="btn" id="edit">선물 준비하기</button><button class="btn" id="write">편지 쓰기</button><button class="btn" id="mine" hidden></button><button class="btn main" id="bopen" hidden>포토부스</button><button class="btn main" id="open">편지함</button></div></footer>
 </main>
 
-<dialog id="card" aria-labelledby="gift"><div class="tick"><div class="stub" id="stub"></div><div class="info"><p>창문 속 선물</p><h2 id="gift"></h2><p id="task"></p><label for="who" id="wl">창문을 연 사람</label><input id="who" maxlength="20" autocomplete="off" placeholder="이름은 엔딩 크레딧에 올라가요"><div class="names" id="names"></div><div class="acts"><button class="btn main" id="ok">선물 받기</button><button class="btn" id="undo">창문 다시 닫기</button></div></div></div></dialog>
+<dialog id="card" aria-labelledby="gift"><div class="tick"><div class="stub" id="stub"></div><div class="info"><p id="gl">창문 속 선물</p><h2 id="gift"></h2><p id="task"></p><label for="who" id="wl">창문을 연 사람</label><input id="who" maxlength="20" autocomplete="off" placeholder="이름은 엔딩 크레딧에 올라가요"><div class="names" id="names"></div><div class="acts"><button class="btn main" id="ok">선물 받기</button><button class="btn" id="undo">창문 다시 닫기</button></div></div></div></dialog>
 
 <dialog id="set" aria-labelledby="sh"><h2 id="sh">선물 준비하기</h2><p>선물을 확인하고 섞으면 준비한 사람도 어디에 뭐가 있는지 몰라요. 내용은 이 기기의 이 브라우저에만 저장돼요.</p><div id="gs"></div><div class="acts"><button class="btn main" id="mix">안 열린 창문 섞고 닫기</button></div><div class="acts"><button class="btn main" id="done">저장하고 닫기</button><button class="btn" id="reset">창문 전부 다시 닫기</button></div></dialog>
 
@@ -271,7 +271,7 @@ const draw=()=>{const n=9-s.open.length;
  $('open').hidden=n>0;$('bopen').hidden=!GUEST||n>0;
  $('snd').textContent=s.mute?'오르골 꺼짐':'오르골 켜짐'};
 let cur=0;
-const show=i=>{cur=i;$('stub').innerHTML=`<b>${L[i][0]}</b>${art(i)}<span>${L[i][1]}</span>`;$('gift').textContent=s.gifts[i]||'비밀 선물';$('task').textContent=L[i][2];$('who').value=s.who[i]||'';names();$('card').showModal();$('ok').focus()};
+const show=i=>{cur=i;$('stub').innerHTML=`<b>${L[i][0]}</b>${art(i)}<span>${L[i][1]}</span>`;$('gift').textContent=s.gifts[i]||'비밀 선물';$('task').textContent=L[i][2];$('who').value=s.who[i]||'';names();const o=GUEST&&taken[i]!==s.me;$('gl').textContent=o?`${s.who[i]} 님이 받은 선물`:'창문 속 선물';$('ok').textContent=o?'닫기':'선물 받기';if(!$('card').open)$('card').showModal();$('ok').focus()};
 const names=()=>{const used=Object.entries(s.who).filter(([k])=>+k!==cur).map(([,v])=>v.trim());$('names').replaceChildren(...s.members.map(m=>m.name.trim()).filter(n=>n&&!used.includes(n)).map(n=>{const b=document.createElement('button');const on=(s.who[cur]||'').trim()===n;b.className='btn'+(on?' on':'');b.setAttribute('aria-pressed',on);b.textContent=n;b.onclick=()=>{$('who').value=s.who[cur]=on?'':n;save();names()};return b}))};
 let busy=false,core=null;
 wall.onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(GUEST&&!core)return gateIn();
@@ -363,7 +363,9 @@ const paint=()=>{const n=9-s.open.length,me=core.names[s.me];$('mine').textConte
  if(!live)$('say').textContent='연결하고 있어요';else if(n)$('say').textContent=mineAt()!==undefined?`남은 창문 ${n}개, 다음 사람을 기다려요`:'내 차례가 오면 글자를 골라 주세요'};
 const apply=d=>{const old=taken;taken={};for(const[i,v]of Object.entries(d||{}))if(/^[0-8]$/.test(i)&&core.names[v]!==undefined&&v!==null)taken[i]=v;
  s.open=Object.keys(taken).map(Number);s.who=Object.fromEntries(s.open.map(i=>[i,core.names[taken[i]]]));live=true;draw();paint();
- const fresh=s.open.filter(i=>old[i]===undefined);if(!first&&fresh.length){const i=fresh.at(-1);play(V[Math.max(0,s.open.length-1)],.42);if(taken[i]!==s.me&&s.open.length<9)$('say').textContent=`${s.who[i]} 님이 ${L[i][0]}를 열었어요! ${s.gifts[i]}`}first=false};
+ const fresh=s.open.filter(i=>old[i]===undefined);if(!first&&fresh.length){const i=fresh.at(-1);play(V[Math.max(0,s.open.length-1)],.42);if(taken[i]!==s.me){if(s.open.length<9)$('say').textContent=`${s.who[i]} 님이 ${L[i][0]}를 열었어요! ${s.gifts[i]}`;
+  // 다른 사람이 연 창문의 선물과 미션도 모두에게 보여 준다. 다른 화면을 보는 중이면 끼어들지 않는다
+  setTimeout(()=>{const d=document.querySelector('dialog[open]');if(taken[i]!==undefined&&!busy&&(!d||d.id==='card'&&taken[cur]!==s.me))show(i)},1100)}}first=false};
 const connect=()=>{es?.close();es=new EventSource(url());let cur={};
  es.addEventListener('put',e=>{const{path,data}=JSON.parse(e.data);if(path==='/')cur={...data};else{const k=path.slice(1);if(data===null)delete cur[k];else cur[k]=data}apply(cur)});
  es.addEventListener('patch',e=>{Object.assign(cur,JSON.parse(e.data).data);apply(cur)});
@@ -373,7 +375,7 @@ const begin=()=>{connect();paint();if(core.names[s.me]===undefined)whoami()};
 let want=0;
 const choose=i=>{const say=t=>$('say').textContent=t,m=mineAt();
  if(!live)return say('아직 연결 중이에요. 잠시만 기다려 주세요');
- if(taken[i]!==undefined)return taken[i]===s.me?show(i):say(`${s.who[i]} 님이 연 창문이에요. ${s.gifts[i]}`);
+ if(taken[i]!==undefined)return show(i);
  if(core.names[s.me]===undefined)return whoami();
  if(m!==undefined)return say(`이미 ${L[m][0]} 창문을 열었어요. 한 사람에 하나씩이에요`);
  want=i;$('al').textContent=L[i][0];$('ask').showModal()};
