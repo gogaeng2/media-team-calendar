@@ -144,7 +144,7 @@ textarea{min-height:170px;resize:vertical}
 .fin{margin-top:26vh;padding-bottom:36vh}.fin b{font:400 clamp(40px,9vw,76px)/1.1 Limelight,serif;color:var(--glow)}
 #end .btn{position:absolute;right:18px;bottom:18px;background:#1b1b50;border-color:var(--snow);color:var(--snow)}
 #end .btn:hover{background:#352a72}
-@media(max-width:520px){.stars svg:nth-of-type(3),.stars svg:nth-of-type(4){display:none}.tick{grid-template-columns:1fr}.stub{flex-direction:row;gap:14px;border-right:0;border-bottom:3px dashed var(--dark);padding:12px}.stub b{font-size:62px}.stub svg{width:82px}.info{padding:20px}}
+@media(max-width:520px){.stars svg:nth-of-type(3),.stars svg:nth-of-type(4),#end .stars svg:nth-of-type(2),#end .stars svg:nth-of-type(6){display:none}.tick{grid-template-columns:1fr}.stub{flex-direction:row;gap:14px;border-right:0;border-bottom:3px dashed var(--dark);padding:12px}.stub b{font-size:62px}.stub svg{width:82px}.info{padding:20px}}
 @media(max-width:600px){
 .guest footer .acts{grid-template-columns:1fr 1fr}.guest #open,.guest #bopen{grid-column:auto;order:-1;min-height:50px;font-size:18px}.guest #say{font-size:18px}
 header{padding:16px 16px 0}header p{font-size:16px;line-height:1.5}
@@ -316,7 +316,7 @@ const credits=()=>{$('cr').replaceChildren(...cast().map(row=>{const d=document.
 const ready=()=>s.members.filter(m=>m.name.trim()&&m.letter.trim());
 let pick=null;
 const box=m=>{pick=m;const l=ready();$('bh').textContent=m?`${m.name.trim()}에게 온 편지`:'편지함';
- $('bp').textContent=m?'본인만 볼 수 있게 화면을 돌리거나 기기를 건네받은 뒤 열어 주세요.':l.length?'자기 이름이 적힌 봉투를 골라 주세요.':'아직 도착한 편지가 없어요.';
+ $('bp').textContent=m?(GUEST?'팀장이 알려 준 내 봉투 비밀번호를 입력해 주세요.':'본인만 볼 수 있게 화면을 돌리거나 기기를 건네받은 뒤 열어 주세요.'):l.length?'자기 이름이 적힌 봉투를 골라 주세요.':'아직 도착한 편지가 없어요.';
  $('envs').hidden=!!m;$('lock').hidden=!(m&&(m.pin||'').trim());$('pin').value='';$('perr').textContent='';$('read').hidden=$('back').hidden=!m;
  $('envs').replaceChildren(...l.map(m=>{const b=document.createElement('button');b.className='env';b.textContent=m.name.trim();b.onclick=()=>box(m);return b}));
  if(!$('box').open)$('box').showModal();if(!$('lock').hidden)$('pin').focus()};
