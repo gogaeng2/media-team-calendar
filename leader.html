@@ -111,9 +111,9 @@ textarea{min-height:170px;resize:vertical}
 @keyframes lift{from{opacity:0;transform:translateY(90px) rotate(-3deg)}}
 #one .in{border:2px solid #a3322b;outline:1px solid #d9a59a;outline-offset:-7px;border-radius:3px;padding:26px 24px 24px;min-height:min(62vh,520px);display:flex;flex-direction:column}
 #one .to{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;min-height:88px}
-#one .star{font:400 40px/1.1 "Nanum Pen Script","IBM Plex Sans KR",sans-serif;color:#a3322b;overflow-wrap:anywhere;padding-top:16px}
+#one .star{word-break:keep-all;font:400 40px/1.1 "Nanum Pen Script","IBM Plex Sans KR",sans-serif;color:#a3322b;overflow-wrap:anywhere;padding-top:16px}
 #one .to svg{width:64px;flex:none}
-#one .txt{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;font:400 27px/40px "Nanum Pen Script","IBM Plex Sans KR",sans-serif;background:repeating-linear-gradient(#0000 0 37px,#e3cfae 37px 38px,#0000 38px 40px)}
+#one .txt{flex:1;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin-top:12px;font:400 27px/40px "Nanum Pen Script","IBM Plex Sans KR",sans-serif;background:repeating-linear-gradient(#0000 0 37px,#e3cfae 37px 38px,#0000 38px 40px)}
 #one .sig{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:22px;font-size:14px;line-height:1.5;color:#7a4a40}#one .sig svg{width:46px;flex:none}
 #toBox,#toBooth{position:static!important;margin:28px 5px 0}
 #booth{width:100vw;height:100dvh;max-width:none;max-height:none;background:linear-gradient(#7a2020,#4d1117);color:var(--snow)}
@@ -335,7 +335,8 @@ $('read').onclick=async()=>{let ok=true,text=pick.letter;const b=$('read'),m=pic
  else{const k=norm(m.pin);ok=!k||norm($('pin').value)===k}
  if(!ok){$('perr').textContent='비밀번호가 달라요. 다시 입력해 주세요.';$('pin').select();return}
  const n=pick.name.trim(),i=L.findIndex((_,i)=>s.open.includes(i)&&(s.who[i]||'').trim()===n);
- $('star').textContent='To. '+n;$('role').textContent=i<0?'':`${L[i][1]} 창문을 연 사람`;$('txt').textContent=text;$('box').close();roll(true)};
+ const to=text.match(/^\s*(to[.\s:][^\n]*\S)\s*(?:\n|$)/i);if(to)text=text.slice(to[0].length).replace(/^\s*\n/,'');
+ $('star').textContent=to?to[1]:'To. '+n;$('role').textContent=i<0?'':`${L[i][1]} 창문을 연 사람`;$('txt').textContent=text;$('box').close();roll(true)};
 const sum=i=>{const m=s.members[i],n=m.name.trim();$('m'+i).textContent=`${n||`팀원 ${i+1}`} · ${!n?'이름을 적어 주세요':m.letter.trim()?'편지 준비됨':'편지를 써 주세요'}${(m.pin||'').trim()?' · 잠김':''}`;$('cnt').textContent=`9명 중 ${ready().length}명의 편지가 준비됐어요.`};
 const mail=()=>{$('admin').value=s.admin;$('ms').innerHTML=s.members.map((_,i)=>`<details><summary id="m${i}"></summary><label for="n${i}">이름</label><input id="n${i}" maxlength="20" autocomplete="off"><label for="t${i}">편지</label><textarea id="t${i}"></textarea><label for="p${i}">봉투 비밀번호</label><input id="p${i}" maxlength="20" autocomplete="off" placeholder="비워 두면 바로 열려요. 예: 생일 네 자리"></details>`).join('');s.members.forEach((m,i)=>{$('n'+i).value=m.name;$('t'+i).value=m.letter;$('p'+i).value=m.pin||'';sum(i)})};
 $('write').onclick=guard(()=>{mail();$('note').textContent='';$('paste').value='';$('mail').showModal()});
