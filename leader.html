@@ -179,7 +179,7 @@ dialog{max-height:94dvh}
 <main id="main">
  <svg class="stars" id="stars" aria-hidden="true"></svg>
  <svg class="hills" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210Q180 60 390 170T800 120T1200 190V400H0Z" fill="#594a92"/><path d="M0 290Q240 170 520 260T1200 230V400H0Z" fill="#8b7ab8"/><path d="M0 350Q300 280 640 335T1200 310V400H0Z" fill="#cfc2dc"/></svg>
- <header><p id="intro">2026 마르투스 청년부 미디어팀 송년의 밤.<br>한 사람이 창문 하나씩 열어 주세요.</p></header>
+ <header><p id="intro">2026 마르투스 청년부 미디어팀 송별의 밤.<br>한 사람이 창문 하나씩 열어 주세요.</p></header>
  <div class="lot">
   <svg class="tree l" viewBox="0 0 200 330" aria-hidden="true"><path d="M90 270h20v50H90z" fill="#5b2a20"/><path d="M100 10Q120 75 160 110Q140 112 132 110Q150 170 186 200Q160 204 150 198Q165 250 196 280Q100 305 4 280Q35 250 50 198Q40 204 14 200Q50 170 68 110Q60 112 40 110Q80 75 100 10Z" fill="#1f5a4c"/><path d="M100 10Q120 75 160 110Q140 112 132 110Q150 170 186 200Q160 204 150 198Q165 250 196 280Q150 293 100 293Z" fill="#174639"/><path d="M100 8Q110 48 130 76Q114 66 101 80Q88 66 70 76Q90 48 100 8ZM68 112Q58 140 38 166Q60 156 74 170Q90 154 104 166L100 112Z" fill="#f7efdc"/></svg>
   <svg class="tree r" viewBox="0 0 200 330" aria-hidden="true"><ellipse cx="96" cy="272" rx="60" ry="50" fill="#fffaf0"/><path d="M110 224a60 50 0 0 1-20 97a62 50 0 0 0 20-97" fill="#d8d8c4"/><circle cx="96" cy="196" r="38" fill="#fffaf0"/><path d="M62 222q34 18 68 0l4 14q-14 8-26 9l6 34-16 2-5-35q-20 0-35-10z" fill="#a3322b"/><path d="M58 166h76v9H58zM70 124h52v44H70z" fill="#331516"/><path d="M70 152h52v9H70z" fill="#a3322b"/><circle cx="84" cy="192" r="4" fill="#331516"/><path d="M92 200l-34 7 34 5z" fill="#e08a35"/><path d="M36 236l-16 84M36 236l16 84M36 236v80" stroke="#5b2a20" stroke-width="5"/><path d="M12 204h46v32H12zM12 212l-12-8v24l12-6z" fill="#1d5358"/><circle cx="24" cy="196" r="10" fill="#331516"/><circle cx="46" cy="196" r="10" fill="#331516"/></svg>
@@ -199,7 +199,7 @@ dialog{max-height:94dvh}
 
 <dialog id="gate" aria-labelledby="gh"><h2 id="gh">팀장만 들어갈 수 있어요</h2><label for="gpin">팀장 비밀번호</label><input id="gpin" type="password" maxlength="20" autocomplete="off"><p class="err" id="gerr" aria-live="polite"></p><div class="acts"><button class="btn main" id="gok">들어가기</button><button class="btn" id="gno">닫기</button></div></dialog>
 
-<dialog id="code" aria-labelledby="ch"><h2 id="ch">미디어팀 송년의 밤</h2><p>팀장이 알려 준 시작 암호를 입력해 주세요.</p><label for="cpin">시작 암호</label><input id="cpin" maxlength="30" autocomplete="off"><p class="err" id="cerr" aria-live="polite"></p><div class="acts"><button class="btn main" id="cok">들어가기</button></div><p id="kko" hidden>카카오톡 안에서는 포토부스 카메라가 안 켜질 수 있어요. <a id="kkl">사파리나 크롬으로 열기</a></p></dialog>
+<dialog id="code" aria-labelledby="ch"><h2 id="ch">미디어팀 송별의 밤</h2><p>팀장이 알려 준 시작 암호를 입력해 주세요.</p><label for="cpin">시작 암호</label><input id="cpin" maxlength="30" autocomplete="off"><p class="err" id="cerr" aria-live="polite"></p><div class="acts"><button class="btn main" id="cok">들어가기</button></div><p id="kko" hidden>카카오톡 안에서는 포토부스 카메라가 안 켜질 수 있어요. <a id="kkl">사파리나 크롬으로 열기</a></p></dialog>
 
 <dialog id="me" aria-labelledby="meh"><h2 id="meh">나는 누구인가요?</h2><p>이 이름으로 창문을 하나 열 수 있어요.</p><div class="names" id="men"></div><details><summary>팀장 메뉴</summary><label for="rp">팀장 비밀번호</label><input id="rp" type="password" maxlength="20" autocomplete="off"><p class="err" id="rerr" aria-live="polite"></p><button class="btn" id="rgo">모두의 창문 다시 닫기</button></details></dialog>
 
@@ -452,7 +452,7 @@ $('bopen').onclick=booth;$('toBooth').onclick=()=>{$('end').close();booth()};
 // 팀원용 화면
 const gateIn=()=>{if(!$('code').open){$('code').showModal();$('cpin').focus()}};
 const enter=async pw=>{core=await dec(GUEST.core,pw);s.gifts=core.gifts;s.letter=core.letter;s.members=core.names.map((name,i)=>({name,enc:GUEST.mail[i],letter:GUEST.mail[i]?'-':'',pin:GUEST.mail[i]?'-':''}))};
-if(GUEST){for(const i of['edit','write','who'])$(i).hidden=true;$('intro').innerHTML='2026 마르투스 청년부 미디어팀 송년의 밤.<br>차례가 오면 원하는 창문을 하나 열어 주세요.';for(const i of['wl','names','undo'])$(i).hidden=true;$('mine').hidden=$('toBooth').hidden=false;$('mine').onclick=whoami;document.body.classList.add('guest');
+if(GUEST){for(const i of['edit','write','who'])$(i).hidden=true;$('intro').innerHTML='2026 마르투스 청년부 미디어팀 송별의 밤.<br>차례가 오면 원하는 창문을 하나 열어 주세요.';for(const i of['wl','names','undo'])$(i).hidden=true;$('mine').hidden=$('toBooth').hidden=false;$('mine').onclick=whoami;document.body.classList.add('guest');
  $('cok').onclick=async()=>{const b=$('cok');if(b.disabled)return;b.disabled=true;$('cerr').textContent='';try{await enter($('cpin').value);s.pass=$('cpin').value;save();$('code').close();begin()}catch{$('cerr').textContent=crypto.subtle?'암호가 달라요. 다시 입력해 주세요.':'이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.'}b.disabled=false};
  $('cpin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('cok').click()}};
  if(/KAKAOTALK/i.test(navigator.userAgent)){const u='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);$('kkl').href=u;$('kko').hidden=false;if(!s.pass)addEventListener('load',()=>setTimeout(()=>{location.href=u},400))}
