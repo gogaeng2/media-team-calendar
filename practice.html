@@ -393,12 +393,12 @@ const page=n=>{$('b1').style.display=n===1?'contents':'none';$('b2').style.displ
 const off=()=>{cam?.getTracks().forEach(t=>t.stop());cam=null;$('vid').srcObject=null};
 const on=async()=>{off();const id=++run;$('shoot').disabled=true;$('bmsg').textContent='카메라를 켜고 있어요';
  try{const c=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:960}},audio:false});if(id!==run||!$('booth').open)return c.getTracks().forEach(t=>t.stop());
-  cam=c;const v=$('vid');v.srcObject=c;v.classList.toggle('flip',face==='user');await v.play();$('shoot').disabled=false;$('bmsg').textContent='3초마다 한 장씩, 네 장을 찍어요'}
+  cam=c;const v=$('vid');v.srcObject=c;v.classList.toggle('flip',face==='user');await v.play();$('shoot').disabled=false;$('bmsg').textContent='5초마다 한 장씩, 네 장을 찍어요'}
  catch{if(id===run)$('bmsg').textContent='카메라를 켤 수 없어요. 카메라 권한을 허용하거나 앨범에서 사진을 골라 주세요. 카카오톡 안이라면 오른쪽 아래나 위 메뉴에서 다른 브라우저로 열어 보세요.'}};
 const grab=(src,w,h,flip)=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d'),k=Math.max(CW/w,CH/h);if(flip){x.translate(CW,0);x.scale(-1,1)}x.drawImage(src,(CW-w*k)/2,(CH-h*k)/2,w*k,h*k);return c};
 const dots=()=>[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<cells.length));
 $('shoot').onclick=async()=>{const id=++run,v=$('vid'),bs=['shoot','turn','pickb'];cells=[];dots();for(const b of bs)$(b).disabled=true;
- for(let i=0;i<4;i++){$('bmsg').textContent=`${i+1}번째 컷`;for(let n=3;n;n--){$('num').textContent=n;await nap(1000);if(id!==run)break}$('num').textContent='';if(id!==run||!cam)break;
+ for(let i=0;i<4;i++){$('bmsg').textContent=`${i+1}번째 컷`;for(let n=5;n;n--){$('num').textContent=n;await nap(1000);if(id!==run)break}$('num').textContent='';if(id!==run||!cam)break;
   cells.push(grab(v,v.videoWidth,v.videoHeight,face==='user'));dots();$('fla').classList.remove('go');void $('fla').offsetWidth;$('fla').classList.add('go');await nap(650)}
  for(const b of bs)$(b).disabled=false;if(id===run&&cells.length===4)done()};
 $('turn').onclick=()=>{face=face==='user'?'environment':'user';on()};
